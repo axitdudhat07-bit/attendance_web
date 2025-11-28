@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Attendance</title>
+</head>
+<body>
+    <h2>Employee Attendance</h2>
+    <form method="POST">
+        Employee Name: <input type="text" name="employee" required><br><br>
+
+        Time In:
+        <select name="time_in">
+            {% for t in times %}
+                <option value="{{t}}">{{t}}</option>
+            {% endfor %}
+        </select><br><br>
+
+        Time Out:
+        <select name="time_out">
+            {% for t in times %}
+                <option value="{{t}}">{{t}}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <input type="submit" value="Save Record">
+    </form>
+
+    {% if message %}
+        <p>{{message}}</p>
+    {% endif %}
+
+    {% if monthly_total %}
+        <p>Monthly Total Hours: {{monthly_total}} hrs</p>
+    {% endif %}
+</body>
+</html>
